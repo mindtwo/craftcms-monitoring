@@ -1,0 +1,11 @@
+parameters:
+    level: 8
+    paths:
+        - src
+    phpVersion: 80100
+    treatPhpDocTypesAsCertain: false
+
+    # The root "Craft"/"Yii" helper classes are loaded by Craft's bootstrap, not PSR-4.
+    scanFiles:
+        - vendor/craftcms/cms/src/Craft.php
+        - vendor/yiisoft/yii2/Yii.php

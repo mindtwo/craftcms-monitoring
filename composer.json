@@ -1,0 +1,84 @@
+{
+    "name": "mindtwo/craftcms-monitoring",
+    "description": "Craft CMS plugin of the mindtwo monitoring suite: CMS-specific collectors, queue/console push and a signed pull endpoint on top of mindtwo/base-monitoring.",
+    "keywords": [
+        "mindtwo",
+        "craftcms",
+        "craft-plugin",
+        "monitoring",
+        "infrastructure",
+        "security"
+    ],
+    "homepage": "https://github.com/mindtwo/craftcms-monitoring",
+    "license": "MIT",
+    "type": "craft-plugin",
+    "authors": [
+        {
+            "name": "mindtwo GmbH",
+            "email": "info@mindtwo.de",
+            "homepage": "https://www.mindtwo.de",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.0.2",
+        "ext-json": "*",
+        "craftcms/cms": "^4.0|^5.0",
+        "mindtwo/base-monitoring": "^1.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.13",
+        "pestphp/pest": "^2.34|^3.0|^4.0",
+        "phpstan/phpstan": "^1.11|^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mindtwo\\Monitoring\\Craft\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mindtwo\\Monitoring\\Craft\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "vendor/bin/phpstan analyse",
+        "format": "vendor/bin/pint",
+        "lint": "vendor/bin/pint --test",
+        "test": "vendor/bin/pest",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "yiisoft/yii2-composer": true,
+            "craftcms/plugin-installer": false
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        },
+        "handle": "mindtwo-monitoring",
+        "name": "mindtwo Monitoring",
+        "developer": "mindtwo GmbH",
+        "developerUrl": "https://www.mindtwo.de",
+        "class": "Mindtwo\\Monitoring\\Craft\\Plugin"
+    },
+    "repositories": {
+        "base-monitoring": {
+            "type": "path",
+            "url": "../base-monitoring",
+            "options": {
+                "symlink": true
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

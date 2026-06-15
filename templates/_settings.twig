@@ -1,0 +1,55 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.lightswitchField({
+    first: true,
+    label: 'Enabled'|t('mindtwo-monitoring'),
+    instructions: 'Master switch for the pull endpoint and pushes.'|t('mindtwo-monitoring'),
+    id: 'enabled',
+    name: 'enabled',
+    on: settings.enabled,
+}) }}
+
+{{ forms.autosuggestField({
+    label: 'Project key'|t('mindtwo-monitoring'),
+    instructions: 'Issued by the central monitoring dashboard. Supports env references like $MONITORING_PROJECT_KEY.'|t('mindtwo-monitoring'),
+    id: 'projectKey',
+    name: 'projectKey',
+    value: settings.projectKey,
+    suggestEnvVars: true,
+}) }}
+
+{{ forms.autosuggestField({
+    label: 'Secret'|t('mindtwo-monitoring'),
+    instructions: 'Prefer an env reference like $MONITORING_SECRET so the secret never lives in the project config.'|t('mindtwo-monitoring'),
+    id: 'secret',
+    name: 'secret',
+    value: settings.secret,
+    suggestEnvVars: true,
+}) }}
+
+{{ forms.autosuggestField({
+    label: 'Endpoint'|t('mindtwo-monitoring'),
+    instructions: 'Leave blank for the central default endpoint.'|t('mindtwo-monitoring'),
+    id: 'endpoint',
+    name: 'endpoint',
+    value: settings.endpoint,
+    placeholder: 'https://monitoring.mindtwo.com/api/monitoring',
+    suggestEnvVars: true,
+}) }}
+
+{{ forms.textField({
+    label: 'IP allow-list'|t('mindtwo-monitoring'),
+    instructions: 'Optional, comma-separated IPs or CIDR ranges for the pull endpoint.'|t('mindtwo-monitoring'),
+    id: 'ipAllowList',
+    name: 'ipAllowList',
+    value: settings.ipAllowList,
+    placeholder: '203.0.113.10, 10.0.0.0/8',
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Pull endpoint'|t('mindtwo-monitoring'),
+    instructions: 'Serve signed snapshots at /api/m2-monitoring.'|t('mindtwo-monitoring'),
+    id: 'routeEnabled',
+    name: 'routeEnabled',
+    on: settings.routeEnabled,
+}) }}
