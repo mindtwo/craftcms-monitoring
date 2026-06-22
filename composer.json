@@ -70,15 +70,6 @@
         "developerUrl": "https://www.mindtwo.de",
         "class": "Mindtwo\\Monitoring\\Craft\\Plugin"
     },
-    "repositories": {
-        "base-monitoring": {
-            "type": "path",
-            "url": "../base-monitoring",
-            "options": {
-                "symlink": true
-            }
-        }
-    },
     "minimum-stability": "dev",
     "prefer-stable": true
 }
