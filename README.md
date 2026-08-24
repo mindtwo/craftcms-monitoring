@@ -50,8 +50,16 @@ Craft has no built-in scheduler — wire the console command to cron:
 0 3 * * * /usr/bin/php /var/www/example/craft mindtwo-monitoring/push >> /dev/null 2>&1
 ```
 
-Flags: `--dry-run` prints the payload instead of sending; `--queue` dispatches a
-`PushSnapshotJob` to the Craft queue instead of pushing inline.
+Flags: `--dry-run` prints the payload instead of sending (`--compact` switches it from
+pretty to compact JSON); `--queue` dispatches a `PushSnapshotJob` to the Craft queue
+instead of pushing inline.
+
+## Local inspection
+
+```bash
+php craft mindtwo-monitoring/show          # metric/status/details table (--json for the payload)
+php craft mindtwo-monitoring/collectors    # registered collectors and their support status
+```
 
 ## The pull endpoint
 

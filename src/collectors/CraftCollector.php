@@ -29,9 +29,11 @@ final class CraftCollector extends AbstractCollector
         return 'craft';
     }
 
-    public function supported(): bool
+    public function unsupportedReason(): ?string
     {
-        return $this->craft->version() !== null;
+        return $this->craft->version() !== null
+            ? null
+            : 'The Craft version is unavailable — is Craft bootstrapped?';
     }
 
     public function collect(): CollectionResult
@@ -39,7 +41,7 @@ final class CraftCollector extends AbstractCollector
         $version = $this->craft->version();
 
         if ($version === null) {
-            return CollectionResult::unsupported($this->key());
+            return CollectionResult::unsupported($this->key(), $this->unsupportedReason());
         }
 
         return CollectionResult::ok($this->key(), $this->technologyData(
