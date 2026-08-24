@@ -12,8 +12,13 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.2', '8.3', '8.4']
+        craft: ['^4.0', '^5.0']
+        include:
+          # Craft 4 still runs on PHP 8.1 in the wild; Craft 5 requires 8.2+.
+          - php: '8.1'
+            craft: '^4.0'
 
-    name: PHP ${{ matrix.php }}
+    name: PHP ${{ matrix.php }} · Craft ${{ matrix.craft }}
 
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +35,16 @@ jobs:
             composer config --unset repositories.base-monitoring
           fi
 
+      - name: Pin the Craft major under test
+        run: composer require "craftcms/cms:${{ matrix.craft }}" --no-update --no-interaction
+
+      # Craft 4 pins twig ~3.19.0, which carries published advisories that
+      # Composer >= 2.10 blocks by default. Allowing it here only affects the
+      # test install — the plugin never constrains twig itself.
+      - name: Allow Craft 4's pinned twig despite advisories
+        if: matrix.craft == '^4.0'
+        run: composer config policy.advisories.block false
+
       - run: composer update --prefer-stable --no-interaction --no-progress
 
       - run: vendor/bin/pest --ci
-
