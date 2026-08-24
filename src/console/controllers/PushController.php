@@ -20,6 +20,9 @@ final class PushController extends Controller
     /** @var bool Print the snapshot payload instead of sending it */
     public bool $dryRun = false;
 
+    /** @var bool With --dry-run, print compact instead of pretty JSON */
+    public bool $compact = false;
+
     /** @var bool Dispatch the push to the queue instead of running inline */
     public bool $queue = false;
 
@@ -31,6 +34,7 @@ final class PushController extends Controller
     {
         $options = parent::options($actionID);
         $options[] = 'dryRun';
+        $options[] = 'compact';
         $options[] = 'queue';
 
         return $options;
@@ -50,7 +54,7 @@ final class PushController extends Controller
         }
 
         if ($this->dryRun) {
-            $this->stdout($plugin->monitor()->snapshot()->toJson(JSON_PRETTY_PRINT).PHP_EOL);
+            $this->stdout($plugin->monitor()->snapshot()->toJson($this->compact ? 0 : JSON_PRETTY_PRINT).PHP_EOL);
 
             return ExitCode::OK;
         }
